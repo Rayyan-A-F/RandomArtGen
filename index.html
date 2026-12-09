@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Generate unique pixel-based abstract artwork using random colours and custom palettes.">
+
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+
+    <title>Random Art Generator</title>
+</head>
+
+<body>
+    <header>
+        <h1>Random Art Generator</h1>
+        <p>Well I guess most of the generations won't be considered art but... eventually we can get a sunset right?</p>
+    </header>
+
+    <main>
+        <form id="art-form">
+            <div class="form-field">
+                <label for="size">What size do you want?</label>
+
+                <select name="size" id="size">
+                    <option value="random">Surprise me!</option>
+
+                    <optgroup label="Square">
+                        <option value="1024x1024">1024 × 1024 px</option>
+                        <option value="1536x1536">1536 × 1536 px</option>
+                    </optgroup>
+
+                    <optgroup label="Portrait">
+                        <option value="1024x1536">1024 × 1536 px</option>
+                        <option value="1080x1350">1080 × 1350 px</option>
+                        <option value="1080x1920">1080 × 1920 px</option>
+                    </optgroup>
+
+                    <optgroup label="Landscape">
+                        <option value="1536x1024">1536 × 1024 px</option>
+                        <option value="1350x1080">1350 × 1080 px</option>
+                        <option value="1920x1080">1920 × 1080 px</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="colours">What colour palette do you want?</label>
+
+                <select name="colours" id="colours">
+                    <option value="random">Surprise me!</option>
+
+                    <optgroup label="Colour families">
+                        <option value="grayscale">Grayscale (Black, White & Grey)</option>
+                        <option value="red">Red shades</option>
+                        <option value="orange">Orange shades</option>
+                        <option value="yellow">Yellow shades</option>
+                        <option value="green">Green shades</option>
+                        <option value="blue">Blue shades</option>
+                        <option value="purple">Purple shades</option>
+                        <option value="pink">Pink shades</option>
+                    </optgroup>
+
+                    <optgroup label="Colour combinations">
+                        <option value="complementary">Complementary colours</option>
+                        <option value="analogous">Analogous colours</option>
+                        <option value="pastel">Pastel colours</option>
+                        <option value="neon">Neon colours</option>
+                        <option value="earthy">Earth tones</option>
+                        <option value="multi">Multicolour (All colours)</option>
+                    </optgroup>
+
+                    <optgroup label="Special">
+                        <option value="monochrome">Monochrome</option>
+                        <option value="warm">Warm colours</option>
+                        <option value="cool">Cool colours</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <button type="submit">Generate!</button>
+        </form>
+
+        <p id="art-status" role="status" aria-live="polite">
+            Your generated art will appear here:
+        </p>
+
+        <div class="art-container">
+            <canvas id="artCanvas">
+                Your generated artwork will appear here.
+            </canvas>
+        </div>
+    </main>
+</body>
+
+</html>
